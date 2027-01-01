@@ -67,7 +67,7 @@ def test_ssh_command_runner_builds_hook_lazily():
 
 
 def test_ssh_task_configuration(ssh_configuration: SystemdSSHAirflowConfiguration):
-    host = Host(name="remote", pool="remote-pool")
+    host = Host(name="remote", pool=Pool(pool="remote-pool"))
     args = SystemdSSHTaskArgs(cfg=ssh_configuration, host=host)
     task = SystemdSSHTask(task_id="systemd-ssh", cfg=ssh_configuration, host=host)
 
@@ -91,7 +91,7 @@ class TestSystemdSSH:
         assert "_systemd_convenience unconfigure-systemd" in systemd.get_step_kwargs("unconfigure-systemd")["command"]
 
     def test_host_override(self, ssh_configuration: SystemdSSHAirflowConfiguration):
-        host = Host(name="remote", pool="remote-pool")
+        host = Host(name="remote", pool=Pool(pool="remote-pool"))
         systemd = SystemdSSH(dag=DAG(dag_id="systemd-host", schedule=None), cfg=ssh_configuration, host=host)
 
         assert systemd._cfg.ssh_operator_args.remote_host == "remote"
